@@ -684,9 +684,12 @@ $forro-puntos: radial-gradient(circle, #E8B4A0 1.3px, transparent 1.6px) 0 0 / 1
   width: 100%;
 }
 
-// Altura de cada ilustración según Figma: 142, 137, 157, 137, 143 y 137
+// Altura de cada ilustración según Figma: 142, 137, 157, 137, 143 y 137.
+// Si el texto de al lado no cabe (p. ej. "Para los que quieran más" en pantallas
+// estrechas), la ilustración se encoge en vez de empujar la fila fuera de la pantalla.
 .prog-img {
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 0;
   display: block;
   height: 143px;
   width: auto;
@@ -799,6 +802,9 @@ $forro-puntos: radial-gradient(circle, #E8B4A0 1.3px, transparent 1.6px) 0 0 / 1
   width: auto;
   margin-top: 14px;      // 24px desde el texto (10 de gap + 14)
 }
+
+// Frase de debajo de la foto, separada igual que el texto de arriba
+.dress-text--final { margin-top: 14px; }
 
 // ── Créditos ─────────────────────────────────────────
 .credits {

@@ -21,8 +21,8 @@ export class ConfirmacionComponent implements OnInit {
   error       = signal('');
   ibanCopiado = signal(false);
 
-  readonly resumenIda    = computed(() => this.svc.formState().idaTransporte    === 'coche' ? 'Coche' : 'Autobús');
-  readonly resumenVuelta = computed(() => this.svc.formState().vueltaTransporte === 'coche' ? 'Coche' : 'Autobús');
+  readonly resumenIda    = computed(() => this.svc.formState().idaTransporte    === 'coche' ? 'Por nuestra cuenta' : 'Autobús');
+  readonly resumenVuelta = computed(() => this.svc.formState().vueltaTransporte === 'coche' ? 'Por nuestra cuenta' : 'Autobús');
 
   readonly resumenAcompanantes = computed(() => {
     const a = this.svc.formState().acompanantes;

@@ -31,10 +31,10 @@
       </p>
     </div>
 
-    <!-- Pregunta 2: ¿Cuántos días? — solo si Sí -->
+    <!-- Pregunta 2: ¿Qué noches? — solo si Sí -->
     @if (quiereGestion()) {
       <div class="fa-field">
-        <span class="fa-label">¿Cuántos días tienes pensado quedarte a dormir en Almorox?</span>
+        <span class="fa-label">¿Qué noches tienes pensado quedarte?</span>
         <div class="fa-toggles">
           <button class="fa-toggle fa-toggle--wide" [class.fa-toggle--active]="diasAlojamiento() === 'viernes-sabado'"
                   (click)="diasAlojamiento.set('viernes-sabado')">Viernes y sábado</button>

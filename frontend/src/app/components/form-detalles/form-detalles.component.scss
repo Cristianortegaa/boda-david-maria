@@ -113,7 +113,7 @@
   flex-direction: row;
   align-items: center;
   gap: 10px;
-  height: 48px;          // Figma: filas de 48px con los bordes compartidos
+  min-height: 48px;      // Figma: filas de 48px con los bordes compartidos; crecen si el texto ocupa dos líneas
   width: 100%;
   padding: 12px 16px;
   margin-top: -1px;
