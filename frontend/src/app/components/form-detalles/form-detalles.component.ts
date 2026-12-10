@@ -15,20 +15,24 @@ export class FormDetallesComponent implements OnInit {
   private svc    = inject(InvitadoService);
 
   readonly opcionesComportamiento = [
-    'Lloraré como una magdalena',
-    'Me pondré mis mejores galas',
-    'Gritaré “¡Viva los novios!”',
-    'Estaré donde haya comida',
-    'Yo solo vengo por la fiesta…'
+    'Lloraré y negaré haber llorado',
+    'Me emocionaré hasta con el pan',
+    'Iré de gala y acabaré en chanclas',
+    'No perderé de vista al camarero',
+    'Daré clases de baile no solicitadas',
+    'Lideraré la conga',
+    'Cerraré hasta el pueblo',
+    'Socializaré hasta con las farolas',
+    'Improvisaré sobre la marcha'
   ];
 
   // Deben coincidir con OpcionesDisponibles de RegalosController
   readonly opcionesRegalo = [
-    'Viaje de novios a Albacete',
-    'La granja de PinyPon',
-    'Tablero de Parchís y Oca',
-    'Bote de proteínas',
-    'Paté PREMIUM para los gatos'
+    'María montará un zoo en casa',
+    'David pondrá proteínas hasta al café',
+    'El Parchís será motivo de crisis matrimonial',
+    'Nos iremos de crucero por el Tajo de luna de miel',
+    'Simba y Timón seguirán siendo los dueños de la casa'
   ];
 
   comportamiento = signal<string[]>([]);

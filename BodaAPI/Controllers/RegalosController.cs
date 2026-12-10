@@ -13,11 +13,11 @@ public class RegalosController(ApplicationDbContext db) : ControllerBase
 {
     private static readonly List<string> OpcionesDisponibles =
     [
-        "Viaje de novios a Albacete",
-        "La granja de PinyPon",
-        "Tablero de Parchís y Oca",
-        "Bote de proteínas",
-        "Paté PREMIUM para los gatos"
+        "María montará un zoo en casa",
+        "David pondrá proteínas hasta al café",
+        "El Parchís será motivo de crisis matrimonial",
+        "Nos iremos de crucero por el Tajo de luna de miel",
+        "Simba y Timón seguirán siendo los dueños de la casa"
     ];
 
     // GET api/regalos/opciones

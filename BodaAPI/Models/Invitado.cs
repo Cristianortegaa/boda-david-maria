@@ -27,7 +27,7 @@ public class Invitado
     public string? VueltaTransporte { get; set; }  // "autobus" | "coche"
 
     [MaxLength(500)]
-    public string? Comportamiento { get; set; }    // "¿Cómo vas a portarte?" (opciones separadas por coma)
+    public string? Comportamiento { get; set; }    // "¿Qué podemos esperar de ti?" (opciones separadas por coma)
 
     [MaxLength(1000)]
     public string? Mensaje { get; set; }           // "¿Algo que añadir?"

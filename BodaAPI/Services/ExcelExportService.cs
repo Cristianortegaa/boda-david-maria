@@ -20,7 +20,7 @@ public class ExcelExportService(ILogger<ExcelExportService> logger) : IExcelExpo
         string[] headers = ["#", "Nombre", "Acompañantes", "Total personas",
                              "Alergias", "Necesita bus", "Necesita alojamiento",
                              "Tipo alojamiento", "Ida", "Vuelta",
-                             "Cómo se va a portar", "Mensaje", "Fecha registro"];
+                             "Qué podemos esperar", "Mensaje", "Fecha registro"];
         for (int i = 0; i < headers.Length; i++)
         {
             var cell = ws.Cell(1, i + 1);

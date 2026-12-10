@@ -22,7 +22,7 @@
       <label class="fw-label">Tu nombre</label>
       <input class="fw-input"
              type="text"
-             placeholder="Nombre"
+             placeholder="Nombre y Apellidos"
              [value]="nombre()"
              (input)="nombre.set($any($event.target).value)"/>
     </div>
@@ -32,7 +32,7 @@
       <label class="fw-label">Acompañantes</label>
       <input class="fw-input"
              type="text"
-             placeholder="Nombre"
+             placeholder="Nombre y Apellidos"
              [value]="acompanante()"
              (input)="acompanante.set($any($event.target).value)"/>
     </div>
