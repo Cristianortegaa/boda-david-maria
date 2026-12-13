@@ -1,5 +1,6 @@
 // BodaAPI/Models/Invitado.cs
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BodaAPI.Models;
 
@@ -31,6 +32,11 @@ public class Invitado
 
     [MaxLength(1000)]
     public string? Mensaje { get; set; }           // "¿Algo que añadir?"
+
+    // "¿Qué nos deparará la vida después de la boda?": esas respuestas se guardan
+    // como votos (tabla VotosRegalos) con el nombre del invitado; se rellena al leer
+    [NotMapped]
+    public string? Futuro { get; set; }
 
     public bool Asiste { get; set; } = true;
 

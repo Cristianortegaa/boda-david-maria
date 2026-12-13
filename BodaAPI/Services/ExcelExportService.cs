@@ -20,7 +20,8 @@ public class ExcelExportService(ILogger<ExcelExportService> logger) : IExcelExpo
         string[] headers = ["#", "Nombre", "Acompañantes", "Total personas",
                              "Alergias", "Necesita bus", "Necesita alojamiento",
                              "Tipo alojamiento", "Ida", "Vuelta",
-                             "Qué podemos esperar", "Mensaje", "Fecha registro"];
+                             "Qué podemos esperar", "Qué nos deparará la vida",
+                             "Mensaje", "Fecha registro"];
         for (int i = 0; i < headers.Length; i++)
         {
             var cell = ws.Cell(1, i + 1);
@@ -52,13 +53,14 @@ public class ExcelExportService(ILogger<ExcelExportService> logger) : IExcelExpo
             ws.Cell(row, 9).Value  = inv.IdaTransporte ?? "—";
             ws.Cell(row, 10).Value = inv.VueltaTransporte ?? "—";
             ws.Cell(row, 11).Value = inv.Comportamiento ?? "—";
-            ws.Cell(row, 12).Value = inv.Mensaje ?? "—";
-            ws.Cell(row, 13).Value = inv.FechaRegistro.ToLocalTime().ToString("dd/MM/yyyy HH:mm");
+            ws.Cell(row, 12).Value = inv.Futuro ?? "—";
+            ws.Cell(row, 13).Value = inv.Mensaje ?? "—";
+            ws.Cell(row, 14).Value = inv.FechaRegistro.ToLocalTime().ToString("dd/MM/yyyy HH:mm");
 
             // Fila alternada
             if (row % 2 == 0)
             {
-                ws.Row(row).Cells(1, 13)
+                ws.Row(row).Cells(1, 14)
                     .Style.Fill.BackgroundColor = XLColor.FromHtml("#F5F5F5");
             }
 

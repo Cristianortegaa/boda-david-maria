@@ -121,6 +121,7 @@ public class InvitadosController(
             .Include(i => i.Acompanantes)
             .OrderBy(i => i.FechaRegistro)
             .ToListAsync();
+        await RellenarFuturo(lista);
         return Ok(lista);
     }
 
@@ -134,12 +135,27 @@ public class InvitadosController(
             .Include(i => i.Acompanantes)
             .OrderBy(i => i.FechaRegistro)
             .ToListAsync();
+        await RellenarFuturo(lista);
 
         var bytes = excelService.GenerarExcel(lista);
         var filename = $"invitados_{DateTime.UtcNow:yyyyMMdd}.xlsx";
         return File(bytes,
             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             filename);
+    }
+
+    // Las respuestas a "¿Qué nos deparará la vida…?" se guardan como votos con el
+    // nombre del invitado (POST api/regalos/votar); aquí se juntan con su registro
+    private async Task RellenarFuturo(List<Invitado> lista)
+    {
+        var votos = await db.VotosRegalos.AsNoTracking().OrderBy(v => v.Id).ToListAsync();
+        var porNombre = votos
+            .GroupBy(v => v.NombreInvitado.Trim(), StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => string.Join(", ", g.Select(v => v.Opcion).Distinct()),
+                          StringComparer.OrdinalIgnoreCase);
+
+        foreach (var inv in lista)
+            inv.Futuro = porNombre.GetValueOrDefault(inv.Nombre.Trim());
     }
 
     // La clave del panel de admin vive solo en la configuración del servidor

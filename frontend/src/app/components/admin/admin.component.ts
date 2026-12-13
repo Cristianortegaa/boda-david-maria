@@ -15,6 +15,7 @@ interface InvitadoAdmin {
   idaTransporte?: string;
   vueltaTransporte?: string;
   comportamiento?: string;
+  futuro?: string;      // "¿Qué nos deparará la vida…?" (lo junta el servidor)
   mensaje?: string;
   acompanantes: { nombre: string; tipo: string }[];
 }
